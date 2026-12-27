@@ -29,33 +29,12 @@ We take security seriously. We appreciate your efforts to responsibly disclose v
 
 ## Reporting a Vulnerability
 
-### Preferred Method: GitHub Security Advisories
+### Private reporting
 
-The preferred method for reporting security vulnerabilities is through GitHub's Security Advisory feature:
-
-1. Navigate to [Report a Vulnerability](https://github.com/hyperpolymath/rsr-template-repo/security/advisories/new)
-2. Click **"Report a vulnerability"**
-3. Complete the form with as much detail as possible
-4. Submit — we'll receive a private notification
-
-This method ensures:
-
-- End-to-end encryption of your report
-- Private discussion space for collaboration
-- Coordinated disclosure tooling
-- Automatic credit when the advisory is published
-
-### Alternative: Email
-
-If you cannot use GitHub Security Advisories, you may email us directly:
-
-| | |
-|---|---|
-| **Email** | {{SECURITY_EMAIL}} |
-
-This mailbox is not encrypted. For anything sensitive enough to need
-encryption, prefer GitHub Security Advisories above — the report stays private
-to the maintainers until an advisory is published.
+Use the [repository's private reporting form](https://github.com/metadatastician/Git-Estate-Logistics-Office/security/advisories/new) when available.
+If the form is unavailable, ask the maintainers for a private channel
+without including the vulnerability details. No alternative security
+mailbox has been confirmed for this project.
 
 > **⚠️ Important:** Do not report security vulnerabilities through public GitHub issues, pull requests, discussions, or social media.
 
@@ -187,7 +166,7 @@ If we cannot reach agreement on disclosure timing, we default to 90 days from yo
 
 The following are within scope for security research:
 
-- This repository (`hyperpolymath/rsr-template-repo`) and all its code
+- This repository (`metadatastician/Git-Estate-Logistics-Office`) and all its code
 - Official releases and packages published from this repository
 - Documentation that could lead to security issues
 - Build and deployment configurations in this repository
@@ -306,7 +285,7 @@ Recognition includes:
 To stay informed about security updates:
 
 - **Watch this repository**: Click "Watch" → "Custom" → Select "Security alerts"
-- **GitHub Security Advisories**: Published at [Security Advisories](https://github.com/hyperpolymath/rsr-template-repo/security/advisories)
+- **GitHub Security Advisories**: Published at [Security Advisories](https://github.com/metadatastician/Git-Estate-Logistics-Office/security/advisories)
 - **Release notes**: Security fixes noted in [CHANGELOG](../CHANGELOG.md)
 
 ### Update Policy
@@ -332,7 +311,7 @@ To stay informed about security updates:
 
 ## Security Best Practices
 
-When using rsr-template-repo, we recommend:
+When using Git Estate Logistics Office, we recommend:
 
 ### General
 
@@ -354,7 +333,7 @@ When using rsr-template-repo, we recommend:
 
 ## Additional Resources
 
-- [Security Advisories](https://github.com/hyperpolymath/rsr-template-repo/security/advisories)
+- [Security Advisories](https://github.com/metadatastician/Git-Estate-Logistics-Office/security/advisories)
 - [Changelog](../CHANGELOG.md)
 - [Contributing Guidelines](CONTRIBUTING.md)
 - [CVE Database](https://cve.mitre.org/)
@@ -366,8 +345,8 @@ When using rsr-template-repo, we recommend:
 
 | Purpose | Contact |
 |---------|---------|
-| **Security issues** | [Report via GitHub](https://github.com/hyperpolymath/rsr-template-repo/security/advisories/new) or {{SECURITY_EMAIL}} |
-| **General questions** | [GitHub Discussions](https://github.com/hyperpolymath/rsr-template-repo/discussions) |
+| **Security issues** | [Report via GitHub](https://github.com/metadatastician/Git-Estate-Logistics-Office/security/advisories/new) when available |
+| **General questions** | [GitHub Discussions](https://github.com/metadatastician/Git-Estate-Logistics-Office/discussions) |
 | **Other enquiries** | See [README](../README.adoc) for contact information |
 
 ---
@@ -382,7 +361,7 @@ This security policy may be updated from time to time. Significant changes will 
 
 ---
 
-*Thank you for helping keep rsr-template-repo and its users safe.* 🛡️
+*Thank you for helping keep Git Estate Logistics Office and its users safe.* 🛡️
 
 ---
 

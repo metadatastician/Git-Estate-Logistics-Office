@@ -156,8 +156,8 @@ pub fn parse(input: &str) -> Result<Order> {
     while let Some(id) = ready.pop_first() {
         o.sequence.push(id.clone());
         for &child in next.get(id).into_iter().flatten() {
-            let degree = degrees.get_mut(child).expect("validated dependency");
-            *degree -= 1;
+            let degree = degrees.get_mut(child).ok_or("missing dependency counter")?;
+            *degree = degree.checked_sub(1).ok_or("invalid dependency count")?;
             if *degree == 0 {
                 ready.insert(child);
             }
