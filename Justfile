@@ -24,7 +24,9 @@ mod provision 'build/just/provision.just'
 # Project metadata — customize these
 project := "Git Estate Logistics Office"
 OWNER := "metadatastician"
-REPO := "Git-Estate-Logistics-Office"
+# The self-name pass and Guix require the same lowercase slug as the deed.
+REPO := "git-logistics-office"
+FORGE_REPO := "Git-Estate-Logistics-Office"
 version := "0.1.0-dev.1"
 tier := "infrastructure"  # 1 | 2 | infrastructure
 

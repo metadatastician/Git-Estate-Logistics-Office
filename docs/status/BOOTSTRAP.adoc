@@ -20,7 +20,7 @@ recipe over its product files risks overwriting documentation.
 |===
 |Field |Working value |Evidence or decision
 |PROJECT_NAME |Git Estate Logistics Office |Current forge name, expanded
-|OWNER, REPO, FORGE |metadatastician, Git-Estate-Logistics-Office, github.com |Actual public repository. No change to visibility, permissions or registration
+|OWNER, REPO, FORGE |metadatastician, git-logistics-office, github.com |Lowercase self-name matches the deed and Guix. FORGE_REPO records the renamed Git-Estate-Logistics-Office. No repository settings changed
 |Identity |git-logistics-office |Keep the PR 5 deed filename and typed UUID input stable pending explicit rename reconciliation. Compare derived identity with registry before changing it
 |AUTHOR |Jonathan D.A. Jewell |Existing repository attribution. Preserve existing copyright and licence statements
 |AUTHOR_EMAIL |j.d.a.jewell@open.ac.uk |Existing public header. Confirm security, conduct and organisation fields separately before publication
@@ -59,7 +59,7 @@ The following observations concern the baseline unless stated otherwise.
 |Run or file |Outcome and action
 |link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/47605892250[OpenSSF] |69 files flagged for placeholder tokens. Resolve both live content and legitimate template fixtures by provenance. Keep the gate active. Never substitute invented owner or licence fields.
 |link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/47605892231[Estate Rules] |Chain-mint conflict fixture expected a description token in the product README. The candidate restores that substitution site in the disposable test template only. Full mint replay still required.
-|link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/47605892265[CodeQL] |GitHub rejected an advanced SARIF upload while default setup was enabled. Verify current default coverage and select one authoritative scan configuration. Neither scanning nor protection settings were changed here.
+|link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/47605892265[CodeQL] |GitHub rejected an advanced SARIF upload while default setup was enabled. GitHub default scanning passed Actions, Rust and JS/TS on link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/52074051294[the first candidate]. Retire the duplicate Actions-only uploader. Preserve GitHub default scanning and review future coverage changes.
 |link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/45122611775[Canary] |The local checker missed CONTRIBUTING.adoc. Candidate accepts either extension and retains the duplicate warning. The Admitted occurrence in verification/proofs/coq/TypeSafety.v at line 6 is a comment.
 |rust-ci.yml |Existing pull-request job now runs the offline tests before scaffold checks. No new runner, credential, package download or action reference needed.
 |release.yml and Justfile |Old tag automation could publish before product verification. Manual readiness check fails closed, with no write permissions. Local tag helper refuses. Lockfile stays in sync.
@@ -90,8 +90,7 @@ requires the YAML dialect in `coordination.k9` under
 `2-protocols/k9-coordination/spec/abnf/coordination-k9.abnf` and
 `COORDINATION-K9-SPEC.adoc`. The similarly named session binding is
 Nickel. There is no evidence here of a coordination policy satisfying
-that separate protocol. No K9 payload ran. Nickel types, semantic
-constraints and authority decisions remain open.
+that separate protocol. The link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/52074055852[hosted suite at 7ef61b0] checked all 14 components with zero skips or failures against standards pin `e064539116c2dcfdf282a4749dbd58c69961c7e6`. Its separate template lane failed on Guix naming. The table reports static coverage against the newer reference. Full compatibility at that reference and execution authority remain open.
 
 [cols="3,2,1,1",options="header"]
 |===

@@ -13,8 +13,8 @@ Review the PR checks for the exact signed revision before promotion.
 |E2 |Model |Git Bash, GNU Windows Rust and Cargo 1.100.1. `bash tests/logistics/check.sh` ran 12 tests including 768 oracle comparisons, fan-in/out and forbidden dispatch. |TESTED · high for these fixtures
 |E3 |Burst |360 deliveries in 45 virtual ticks at peak 8, spending 360 credits. Increasing starting credit did not change the trace. |TESTED · high for synthetic input only
 |E4 |Recovery |Lost acknowledgement left first unresolved with two confirmed deliveries and a held join. Repeated delivery of an uncertain effect is prohibited. |TESTED · high for one wave fault
-|E5 |CI |Lock consistency checked. Historical placeholder, CodeQL and chain mint failures require fresh job evidence. |OPEN · high for past results
-|E6 |Governance |Header and role checks on all 14 K9 components. No complete Nickel evaluation or canon lockstep proof. |OPEN · medium for compatibility
+|E5 |CI |Lock consistency checked. The first PR run passed Rust CI. Recheck remaining placeholders, default scanning and template tests after repairs. |OPEN · high for past results
+|E6 |Governance |Header and role checks on all 14 K9 components. All 14 passed the hosted component validator on 7ef61b0. Lockstep and current reference validation are still open. |OPEN · medium for compatibility
 |E7 |Operations |No live transport, durable ledger, signed artifact, distribution channel or authorised pilot. |OPEN · high from code inspection
 |===
 
