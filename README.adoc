@@ -1,213 +1,71 @@
 // SPDX-License-Identifier: CC-BY-SA-4.0
 // Copyright (c) Jonathan D.A. Jewell <j.d.a.jewell@open.ac.uk>
 // SPDX-FileCopyrightText: 2024-2026 Jonathan D.A. Jewell (hyperpolymath)
-= git-logistics-office
-:toc:
-:toc-placement: preamble
+= Git Estate Logistics Office
+:toc: macro
 
-// ── Licensing ───────────────────────────────────────────────────────────────
-image:https://img.shields.io/badge/Code-MPL--2.0-blue.svg?logo=mozilla[Code licence: MPL-2.0,link="https://opensource.org/licenses/MPL-2.0"]
-image:https://img.shields.io/badge/Docs-CC--BY--SA--4.0-blue.svg?logo=creativecommons[Docs licence: CC-BY-SA-4.0,link="https://creativecommons.org/licenses/by-sa/4.0/"]
-image:https://img.shields.io/badge/Provenance-Quantum--Safe-blueviolet[Quantum-Safe Provenance,link="docs/legal/EXHIBIT-B-QUANTUM-SAFE.txt"]
+*Experimental offline model · 0.1.0-dev.1*
 
-// ── Standard & quality gates ────────────────────────────────────────────────
-image:https://img.shields.io/badge/RSR-Rhodium_Standard-9C27B0[Rhodium Standard Repository,link="https://github.com/hyperpolymath/rhodium-standard-repositories"]
-image:https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/metadatastician/git-logistics-office/governance-badges/badges/k9.json[K9 conformance,link="https://github.com/metadatastician/git-logistics-office/actions/workflows/dogfood-gate.yml"]
-image:https://www.bestpractices.dev/projects/{{OPENSSF_BP_ID}}/badge[OpenSSF Best Practices,link="https://www.bestpractices.dev/projects/{{OPENSSF_BP_ID}}"]
-image:https://api.scorecard.dev/projects/github.com/metadatastician/git-logistics-office/badge[OpenSSF Scorecard,link="https://scorecard.dev/viewer/?uri=github.com/metadatastician/git-logistics-office"]
-image:https://sonarcloud.io/api/project_badges/measure?project=metadatastician_git-logistics-office&metric=alert_status[SonarQube Quality Gate,link="https://sonarcloud.io/summary/new_code?id=metadatastician_git-logistics-office"]
-image:https://archive.softwareheritage.org/badge/origin/https://github.com/metadatastician/git-logistics-office/[Archived in Software Heritage,link="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/metadatastician/git-logistics-office"]
+If a change needs to reach 360 repositories and the acknowledgement for
+one push disappears, would you send it again? This prototype stops the
+next wave, accounts for the attempts already in flight and flags the
+uncertain effect for reconciliation. Try it without connecting a forge.
 
-// ── Provenance & ecosystem ──────────────────────────────────────────────────
-image:https://img.shields.io/badge/Idris-Inside-5E5086?logo=idris&logoColor=white[Idris Inside,link="https://github.com/hyperpolymath/proven"]
-image:https://img.shields.io/badge/Zig-Zero--overhead-F7A41D?logo=zig&logoColor=black[Zig Zero-overhead FFI,link="https://github.com/hyperpolymath/typed-wasm"]
-image:https://api.thegreenwebfoundation.org/greencheckimage/github.com[Green Web,link="https://www.thegreenwebfoundation.org/green-web-check/?url=github.com"]
+image::docs/assets/git-estate-logistics-office.png[Deployment schematic showing inventory and qualified actions feeding bounded route selection and supervised delivery inside a safety boundary,1100]
 
-Constraint-pruned Git estate logistics planning, safe dispatch, fleet orchestration, and traceable recall
+The diagram describes the intended system. Only the local planner and a
+deterministic simulation exist here. The estate graph, action catalogue
+and work order narrow the possible routes. An admissible primary can have
+up to two alternatives in different declared failure domains. The final
+way out is quarantine. A receipt records an observation. An acknowledgement
+can be lost after an effect occurred.
 
-[IMPORTANT]
-====
-*This file is a template.* You are reading `README.adoc` from the *RSR template repo*
-(or a freshly-cloned copy of it). Run `just repo-init` to replace every `{{PLACEHOLDER}}`
-token with your project's details, then delete this admonition. Until you do, the
-`{{...}}` markers below are intentional placeholders, not content.
-====
+== Try one work order
 
-== What this is
-
-A new repository scaffolded from the *Rhodium Standard Repository (RSR)* template:
-a batteries-included starting point that ships with CI/CD, machine-readable project
-metadata, an AI-agent gatekeeper protocol, a formally-typed ABI/FFI seam
-(Idris2 + Zig), container and reproducible-build scaffolding, and governance
-infrastructure — all wired and passing the RSR validators on day one.
-
-Replace this section with a description of *your* project once initialised.
-
-== Quick start
+Use stable Rust and Cargo. The crate has no third-party dependencies.
+From the repository root, in a POSIX shell, run
 
 [source,bash]
 ----
-# 1. Create a repo from this template (or clone it), then from the repo root:
-mise trust                    # allow this repository's mise.toml (needed without a TTY)
-mise install                  # the toolchain, including the yq repo-init needs
-mise exec -- just repo-init   # interactive bootstrap: fills every {{PLACEHOLDER}}
-
-# 2. See the available tasks:
-mise exec -- just             # lists all phases (build, test, validate, audit, ...)
-
-# 3. Check the repo still satisfies the RSR shape:
-mise exec -- just validate    # structure + metadata checks
+bash tests/logistics/check.sh
+office=src/core/target/debug/git-logistics
+pilot=tests/logistics/pilot.glo
+"$office" dag --fan-out < "$pilot"
+"$office" dag --fan-in < "$pilot"
+"$office" explain < "$pilot"
+"$office" oracle < "$pilot"
+"$office" simulate down:stage < "$pilot"
+"$office" simulate < tests/logistics/estate-360.glo
 ----
 
-`mise exec --` puts the toolchain on `PATH` for that one command. Once mise is
-activated in your shell (`eval "$(mise activate bash)"`, or your shell's
-equivalent), plain `just` works and the prefix can be dropped.
+The pilot fans out from `stage` into `first` and `second`, then joins at
+`collect`. Under the fast preference, north gets first choice. North-copy
+shares its failure domain, so east and west are the alternatives. With
+`down:stage`, the simulator withdraws the whole primary domain before sending.
 
-`just repo-init` prompts for the project name, owner, author, licence contact, and the
-other values listed in `.machine_readable/ai/PLACEHOLDERS.adoc`, substitutes them
-across the tree, validates the result, and (if available) runs the `k9-svc` checks.
-
-[[ai-install]]
-== AI-Assisted Installation (Recommended)
-
-=== Just say it
-
-Say this to any AI assistant that can read a URL and run commands (or give you
-commands to paste):
-
-[source,text]
+[source,bash]
 ----
-Create a new repository from https://github.com/hyperpolymath/rsr-template-repo
+"$office" simulate lost:first < "$pilot"
 ----
 
-The URL is the key: it leads the assistant to
-link:docs/AI_INSTALLATION_GUIDE.adoc[`docs/AI_INSTALLATION_GUIDE.adoc`], the
-complete step-by-step recipe. The assistant checks your system, installs the
-prerequisites, instantiates the template with `just repo-init`, and verifies the
-result with `just doctor`.
+This exercise should exit 3. Stage and second have receipts. First is
+uncertain. Collect never runs. Review the two confirmed deliveries in
+reverse order. An operator must reconcile first before approving any
+compensation. No remote changes are performed.
 
-* "Set up rsr-template-repo so I can work on the template itself — https://github.com/hyperpolymath/rsr-template-repo"
-* `./launcher.sh --ai-setup` (or `just ai-setup`) prints the line and the guide path.
+The 360-target exercise uses eight slots and one simulated credit per
+delivery. Expect 45 virtual ticks at peak concurrency eight. These are
+fixture units. They say nothing about GitHub throughput or API allowances.
 
-=== What you will be asked
+== Scope
 
-. Your operating system (Linux, macOS, or Windows via WSL2).
-. The new project's name, owner, author and licence contact (the values listed in
-  `.machine_readable/ai/PLACEHOLDERS.adoc`).
-. To confirm the privacy notice below.
-
-=== Privacy and security
-
-[IMPORTANT]
-====
-Setting up rsr-template-repo clones this repository and installs its developer
-tools per-user with mise (no administrator rights, nothing sent anywhere).
-`just repo-init` rewrites files only inside the new checkout; it creates no
-remote repository and pushes nothing until you do.
-====
-
-=== Minting without a terminal
-
-Agents and CI can mint non-interactively: set `RSR_NON_INTERACTIVE=1` and pass
-the answers as environment variables named like the prompts' variables in
-`build/just/repo-init.just` (`PROJECT_NAME`, `REPO`, `OWNER`, `AUTHOR` and
-`AUTHOR_EMAIL` are required; any other answer left unset is blank or takes its
-default). Piping the answers to stdin in prompt order also works.
-
-=== Troubleshooting
-
-Run `just doctor`; each FAIL carries a code explained in
-link:docs/SETUP.adoc#troubleshooting[`docs/SETUP.adoc` §Troubleshooting], and
-`just heal` applies the automatic fixes. Prefer to do it yourself? The full
-manual route is link:docs/SETUP.adoc[`docs/SETUP.adoc`]; developers and
-maintainers can brief an AI with `just ai-warmup dev` / `just ai-warmup maintainer`.
-
-== What you get
-
-* *Machine-readable metadata* (`.machine_readable/descriptiles/`) — `STATE`, `META`,
-  `ECOSYSTEM`, `PLAYBOOK`, `AGENTIC`, `NEUROSYM`, `CLADE`, and `anchors/ANCHOR`,
-  in deed, so tools and agents can read the project's state and boundaries.
-* *AI gatekeeper protocol* — `git-logistics-office_chora.deed` (the repo deed) is the
-  universal entry point that tells an AI agent how to work in this repo before it
-  touches anything; it carries the AI allocation policy and the ply directory tree.
-* *Typed ABI/FFI seam* — `src/interface/Abi/` (Idris2 type + layout proofs) over
-  `src/interface/ffi/` (Zig implementation), with generated C headers.
-* *CI/CD* — GitHub Actions for quality, security (CodeQL, Scorecard, secret
-  scanning), multi-forge mirroring, and RSR anti-pattern enforcement.
-* *Supply-chain & reproducibility* — container layering (stapeln), Guix shells,
-  SBOM, and signing hooks.
-* *Governance* — `GOVERNANCE.adoc`, `MAINTAINERS.adoc`, `.github/` community health
-  files, and a release `AUDIT.adoc` gate.
-
-== Governance badges
-
-The *K9 conformance* badge in the row at the top becomes live after
-`just repo-init` replaces the `metadatastician` and `git-logistics-office` placeholders in its URL
-and an eligible push to `main` publishes it. It is published by
-`.github/workflows/dogfood-gate.yml` to a generated *orphan* branch called
-`governance-badges`, and read back through the shields endpoint.
-
-[cols="1,3",options="header"]
-|===
-| Badge | What it means
-
-| green `success`
-| The K9 lane ran for that commit on `main` and passed.
-
-| red `failure`
-| The K9 lane ran for that commit on `main` and failed.
-
-| grey `skipped`, `cancelled`, `unavailable`, `unknown`
-| That commit produced *no trustworthy* K9 result. Grey is not "pending" and
-  not a stale green: a skipped, cancelled or unavailable lane replaces an
-  earlier green badge with grey.
-|===
-
-* `governance-badges` is *generated output*. It deliberately has *no common
-  ancestor with `main`*, it has no pull request, and it must *never be merged*.
-  Recent pushes to it are ordinary badge refreshes.
-* A run that would publish the same bytes makes *no commit at all*.
-* Nothing in the badge pipeline can turn a failing validation green: only a
-  lane that ran and passed, with its artifact present, renders brightgreen.
-
-The full operational contract - the exact state table, how API errors are
-classified, how concurrent publications are serialised, and how to repair a bad
-file - is in link:.github/workflows/README.adoc[`.github/workflows/README.adoc`].
-
-== Repository map
-
-The authoritative map is generated, so it cannot drift from the tree:
-link:docs/architecture/REPOSITORY-MAP.adoc[docs/architecture/REPOSITORY-MAP.adoc]
-(regenerate with `just repo-map`; CI fails if it is stale).
-
-The short version:
-
-[cols="1,3"]
-|===
-| Path | What lives there
-
-| `README.adoc`, `CLAUDE.md` | Start here - humans and AI agents respectively.
-| `src/`, `tests/`           | The code and its tests.
-| `docs/`                    | Human documentation, including the full map above.
-| `.machine_readable/`        | Manifests, contractiles and policies that tools read.
-| `build/`, `Justfile`       | Every task runs through `just`; phases live in `build/just/`.
-| `ci/`, `.github/`          | CI configuration; GitHub reads `.github/` and no other path.
-|===
-
-== Where to go next
-
-* link:docs/architecture/REPOSITORY-MAP.adoc[The repository map] — generated; what every directory is for.
-* link:docs/EXPLAINME.adoc[EXPLAINME] — the engineering deep-dive: how the pieces actually work.
-* link:docs/AFFIRMATION.adoc[AFFIRMATION] — the dated, signed honesty snapshot of the repo's true state.
-* link:docs/AUDIT.adoc[AUDIT] — the release audit gate.
-* link:docs/AI_INSTALLATION_GUIDE.adoc[AI installation guide] — for agents instantiating this template.
-* link:.machine_readable/ai/PLACEHOLDERS.adoc[PLACEHOLDERS] — the full placeholder reference.
-
-== Licence
-
-Code, configuration and scripts are link:LICENSE[Mozilla Public License 2.0]
-(`MPL-2.0`); prose documentation is `CC-BY-SA-4.0`. Both texts live in
-`LICENSES/`, and per-file `SPDX-License-Identifier` headers are authoritative.
-The GitHub-detected licence is MPL-2.0 (the root `LICENSE`). Long-term
-attribution uses Quantum-Safe Provenance — see
-link:docs/legal/EXHIBIT-B-QUANTUM-SAFE.txt[the Quantum-Safe Provenance exhibit].
+* The executable reads bounded text from standard input and reports to
+  standard output. It has no dispatch command, subprocess, network client,
+  credential reader or persisted ledger.
+* Use synthetic inputs. Local state, cost and capacity declarations are
+  assumptions. Neither fleet health nor permissions have been verified.
+* link:docs/logistics/MODEL.adoc[Work order reference and safety contract]
+* link:docs/status/BOOTSTRAP.adoc[RSR worksheet and CI findings]
+* link:docs/status/ULTRAPLAN.adoc[Prototype sequence, effort and release gates]
+* link:docs/status/READINESS.adoc[Readiness] · link:docs/status/TEST-NEEDS.adoc[Tests] · link:docs/status/PROOF-NEEDS.adoc[Proof obligations]
+* link:CONTRIBUTING.adoc[Contributing] · link:LICENSE[Licence]

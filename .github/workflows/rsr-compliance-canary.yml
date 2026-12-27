@@ -70,7 +70,8 @@ jobs:
           done
           # would-CREATE: missing required files
           [ -f "SECURITY.md" ] || [ -f ".github/SECURITY.md" ] || warn "no SECURITY.md (would be created)"
-          [ -f "CONTRIBUTING.md" ] || [ -f ".github/CONTRIBUTING.md" ] || warn "no CONTRIBUTING.md (would be created)"
+          [ -f "CONTRIBUTING.adoc" ] || [ -f ".github/CONTRIBUTING.adoc" ] || \
+            [ -f "CONTRIBUTING.md" ] || [ -f ".github/CONTRIBUTING.md" ] || warn "no contribution guide"
 
           # --- unfixable compliance gaps (also drift) ---
           ls *_chora.deed >/dev/null 2>&1 || warn "missing repo deed (*_chora.deed at the root)"

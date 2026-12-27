@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Git Estate Logistics Office · prototype gates
+
+This is the engineering plan for link:https://github.com/metadatastician/Git-Estate-Logistics-Office/issues/4[issue 4].
+The first executable candidate is `0.1.0-dev.1`. Release verdict *BLOCKED*.
+P0 is open. The isolated prototype gives a working reference during
+remediation. It confers no permission to promote or touch an estate.
+
+== What counts as a complete model
+
+Keep the pilot, negative cases and 360-target burst runnable at every
+step. Feed the same immutable input into both implementations. A
+difference in admitted routes, held targets, receipts or stop decisions
+requires an explanation and a regression test before proceeding.
+A failed safety check stops promotion. Preserve the last accepted
+prototype and reduce the counterexample to the smallest reproducer.
+
+[cols="1,2,3,2",options="header"]
+|===
+|Model |Deliverable |Exit test and decision |State
+|P0 |Project identity and release boundary |Replay the verified template in isolation. Reconcile owner fields, governance, CI failures and signed review. |Partial. See link:BOOTSTRAP.adoc[bootstrap record].
+|M0 basic |Versioned local input and failure contract |Trace every allowed operation to a check and every unsupported action to refusal. |Defined for the offline subset in link:../logistics/MODEL.adoc[MODEL].
+|M1 core |Tiny exhaustive reference |Enumerate the 8 choices per pair for up to five targets and eight workers. Compare feasible assignments, ordered shortlists and exclusion counts. |Candidate passes finite differential checks. Independent CI and P0 remain open.
+|M2 core |Class-indexed planner |Prove or differentially check every prune, tie, hold and domain decision. Publish cost and memory ceilings. |Runnable. Finite checks only. No global schedule optimiser.
+|M3 core |Bounded recovery simulation |Replay loss, rejection, domain loss, partial success and recall. Add crash/restart, reordered duplicates, refill oscillations and time-series replay before exit. |Single-fault exercises runnable. No durable ledger.
+|M4 standard |Redacted inventory plus action muster |Validate stale, absent and conflicting data. Replay signed exports with no mutation token. Compare planned diffs to independently expected content. |Open. No private inputs in this repo.
+|M5 standard |One approved branch and PR on a disposable target |Attest the package and target head, validate current rights, demonstrate cut-out, independently reconcile unknown outcomes and rehearse recall. |Open. Separate authorisation required.
+|M6 extended |Package line and staged pilots |Bind per-target transforms to package bills of materials. Rehearse canary, waves, pauses, recall and promotion from ideas-to-alphas through beta. |Open. Requires M5 evidence.
+|M7 augmented |Calibrated scheduling and checked invariants |Beat a frozen baseline on held-out scenarios without relaxing feasibility. Prove or qualify each claimed property and its bridge to the actual binary. |Open. Keep deterministic policy authoritative.
+|===
+
+== Critical path and effort
+
+Effort is a reasoning recommendation. It does not predict elapsed time.
+
+[cols="1,3,2,3",options="header"]
+|===
+|ID |Action |Difficulty and effort |Acceptance and dependency
+|Q1 |Reconcile the partial mint and rename |Hard · High |Compare disposable render to the matched parent. Owner resolves registry identity and attribution. Eliminate unexplained drift.
+|Q2 |Repair estate checks |Hard · High |After Q1, check newly rendered files, actual job steps and CodeQL setup. Failures and skipped checks remain distinct.
+|Q3 |Grow the finite reference |Moderate · Medium |Parallel with Q1. Add mixed classes, expiry boundaries and adversarial tie cases. Archive deterministic disagreements.
+|Q4 |Check pruning and recovery invariants |Very hard · Extra High |After Q3, compare complete feasible sets and model duplicate, lost and reordered receipts. Separate admission from effect.
+|Q5 |Write the read-only adapter |Hard · High |After Q1–Q4. Match inventory and versioned worker credentials to explicit synthetic expected outputs. Reject stale or incomplete authority.
+|Q6 |Pilot one authorised PR |Very hard · Extra High |After Q5 and human approval. Demonstrate containment and reconciliation before increasing scope.
+|Q7 |Organise a production train |Hard · High |After Q6. Package, receipt, wave and recall records agree across tenants. No cross-tenant credential or state reuse.
+|Q8 |Evaluate optimisation and proofs |Very hard · Extra High |Keep a counterexample corpus and independently replay proof checks. Keep experimental scoring off the critical path.
+|===
+
+== Interfaces and safety ahead of capability
+
+* S-01 · The farm owns the inventory. A future export must carry version,
+  freshness, a redaction policy and stable target IDs. This model creates no connection.
+* S-02 · Verify the historical Bag-of-Actions mapping to continuation-mesh
+  and obtain qualified worker manifests. A catalogue entry alone establishes no eligibility.
+* S-03 · Establish owner scope, allowed files and refs, worker permissions,
+  credential isolation and revocation. The model currently has zero real rights.
+* S-04 · Keep feasibility, within-domain dominance and preference ranking
+  separate. A graph encodes dependencies. Indexed finite domains describe
+  routes. Consider a tensor store only after a benchmark against sparse search.
+* S-05 · An adapter to hybrid-automation-router or http-capability-gateway
+  must revalidate the exact package, head, scope, cut-outs and budget
+  immediately before an effect. A timeout requires reconciliation.
+* S-06 · Introduce durable intent before send, an immutable effect ID,
+  deduplicated attempt receipts and separately approved compensation.
+  Test loss just before and after each write. Review plans are advisory.
+* S-07 · Promotion consumes only verified packages and evidence. Keep
+  production approval independent of pilot success and credit availability.
+
+== Release decision
+
+[cols="1,3,2",options="header"]
+|===
+|Candidate |Evidence needed at one exact merged commit |Blocker
+|v0.1.0-alpha.0 |P0, M0 and M1 accepted, signed review, clean mandatory checks, repeatable offline package and independent install replay |Q1–Q3, packaging and signing outstanding
+|v0.1.0 |M2 and M3 accepted with recovery traces, budget measurements and adversarial comparison |Q4
+|v0.2.0 |M4 with reproducible redacted dry runs |Q5
+|v0.3.0 |M5 with one reviewed pilot and verified compensation |Q6
+|v0.4.0 and later |M6 pilots using isolated staged promotion |Q7
+|v1.0.0 |Stable contracts, supported upgrade path, operational evidence, runbooks and an observed recall drill |Field qualification outstanding. M7 is optional.
+|===
+
+No product tag is established here. For each candidate record the previous
+accepted tag, signed commit, commit distance, changes in obligations and
+failed or skipped gates. Build from the reviewed commit twice, compare
+manifests and digests, verify provenance, attestations and recovery
+instructions, then obtain release approval. Create and independently verify
+a signed annotated tag on that commit. Verify the signer and released
+artifact signatures against the accepted identity and exact digests before
+publication. Never repoint an existing tag. Quarantine defective artifacts
+and issue a superseding release.

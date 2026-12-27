@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Work order format and decision rules
+
+The CLI consumes one UTF-8 document, up to 1 MiB. Blank lines and lines
+beginning with a hash after trimming are ignored. Separate fields with
+whitespace. The header is mandatory. Workers and targets can follow in
+any order. Identifiers use 1 to 48 ASCII letters, digits, periods, dashes
+or underscores and begin with a letter or digit. A duplicate, cycle,
+dangling prerequisite or unknown word in an enumerated field rejects
+the whole input. See link:../../tests/logistics/pilot.glo[the pilot].
+
+[source,text]
+----
+order ID SNAPSHOT VALID_UNTIL WIP CREDITS SEARCH_LIMIT fast|cheap
+worker ID VERSION DOMAIN CLASS api|local ready|offline SLOTS TICKS COST
+target ID CLASS live|archived repeatable|once PARENTS
+----
+
+[cols="1,3",options="header"]
+|===
+|Field |Meaning and limits
+|Order |One simulated work order and one immutable snapshot label. Reusing either label across files gives no deduplication.
+|Valid until |1 through 1,000,000. An attempt may finish at that tick. A new admission at that tick is refused.
+|WIP and slots |Each 1 through 64. Global and per-worker ceilings both apply.
+|Credits |1 through 100,000,000. Each admitted attempt spends its quoted cost, including a rejected or uncertain attempt.
+|Search limit |1 through 1,000,000. Counts live, class-matched worker inspections. The separate input limits bound indexing and ranking.
+|Worker |1 through 128. Exactly one declared version, failure domain, supported change class and transport per worker. Ticks and cost are each 1 through 10,000.
+|Target |1 through 4,096. Change class represents one variant. Parents are comma-separated IDs or a dash for none. At most 16,384 edges. Every parent must deliver before a child can start.
+|===
+
+== From axes to alternatives
+
+Each target-worker pair has eight possible assignments across three binary
+axes. Direct pushes are forbidden. Only the declared transport survives.
+A once-only change cannot have a retry. Archive status, class, readiness,
+price and expiry remove further regions. The planner indexes workers by
+class and counts excluded regions without constructing the product.
+It returns an error before printing a partial plan if the search bound is
+hit. A feasible retry is a permission on the route, never a second delivery.
+
+Within one domain and transport, a candidate is dominated if another
+is no slower, no dearer and has at least as many slots, with one strict
+improvement. Fast ranks time then cost. Cheap reverses that order.
+Both break ties by more slots then worker ID. Keep at most three distinct
+declared domains, retaining more expensive backups where needed. Two
+different domain labels do not demonstrate independent infrastructure.
+A worker may still share an API, host or credentials with another worker.
+
+The exhaustive oracle enumerates all eight assignments on at most five
+targets and eight workers. It independently ranks feasible assignments
+and compares both the complete feasible assignments and each ordered shortlist
+to the planner. Two 128-bit masks record eligible workers with retry off
+and on. PR mode and the worker's declared transport determine the other axes. This checks the
+selection rule on those inputs. It cannot certify every exclusion or
+the optimality of a multi-target schedule.
+
+For T targets, W workers and E edges, the abstract space is 8TW.
+The sparse implementation keeps at most W candidates per target before
+ranking. Pairwise dominance costs at most O(TW²). The stored plan retains
+at most 3T alternatives including primaries. Graph storage is O(T+E).
+A bundle is local feasibility. The simulator checks shared credits and
+capacity at each admission. The schedule is greedy and can stop even
+when a different ordering would succeed.
+
+== Commands and the failure boundary
+
+`inventory` lists the supplied workers. `dag --fan-in` lists immediate
+prerequisites and `dag --fan-out` lists dependants. `plan` prints
+candidate routes, `explain` adds counts of rejected assignments and
+`oracle` compares the tiny exhaustive reference. `simulate` applies a
+virtual clock and optional single fault. Exit 0 means the requested
+operation completed. Exit 2 means invalid input, bounds or disagreement.
+Exit 3 means a hold or stopped simulation. No exit code grants authority.
+
+[cols="1,3",options="header"]
+|===
+|Fault |Interpretation
+|down:ID |Withdraw the primary domain before that target's first attempt. Recheck the remaining routes for class, freshness and available credits. Full slots wait.
+|busy:ID |Definite rejection. A repeatable effect may retry once in a later wave. A once-only effect stops.
+|lost:ID |Unknown outcome. Stop both kinds of work, finish accounting for this wave and reconcile. Never issue a speculative retry.
+|recall:ID |Record the delivery, stop the next wave and list the whole campaign's confirmed effects for review in reverse delivery order.
+|===
+
+Waves close at the slowest member's completion. For each admitted attempt,
+the log carries the same order/snapshot/target identity and a separate
+attempt number. A dependency hold propagates to descendants. Independent
+work may still finish. No-progress, budget and snapshot cut-outs prevent
+a stalled queue from spinning. At most two attempts per target are
+permitted in this model. Review suggestions never execute or imply undo.
+The printed log is ephemeral and unsigned.
+
+The 360 fixture is a burst test. Raising initial credits does not raise
+the WIP ceiling. A monthly refill can synchronise starts. Test for a
+bullwhip effect separately by comparing upstream requests and downstream
+unique orders in equal time windows across several stages and cycles.
+A single spike cannot establish amplification. Measure retry traffic,
+queue age and completion latency alongside any variance ratio.

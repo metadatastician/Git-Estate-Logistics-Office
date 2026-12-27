@@ -1,10 +1,10 @@
 # SPDX-License-Identifier: MPL-2.0
 # Copyright (c) 2026 Jonathan D.A. Jewell (hyperpolymath) <j.d.a.jewell@open.ac.uk>
 #
-# RSR Standard Justfile Template
+# Git Estate Logistics Office
 # https://just.systems/man/en/
 #
-# Copy this file to new projects and customize the placeholder values.
+# Product builds are isolated from inherited interface scaffolding.
 #
 # Run `just` to see all available recipes
 # Run `just cookbook` to generate docs/just-cookbook.adoc
@@ -22,10 +22,10 @@ import? "build/contractile.just"
 mod provision 'build/just/provision.just'
 
 # Project metadata — customize these
-project := "rsr-template-repo"
-OWNER := "hyperpolymath"
-REPO := "rsr-template-repo"
-version := "0.1.0"
+project := "Git Estate Logistics Office"
+OWNER := "metadatastician"
+REPO := "Git-Estate-Logistics-Office"
+version := "0.1.0-dev.1"
 tier := "infrastructure"  # 1 | 2 | infrastructure
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -88,19 +88,15 @@ import? "build/just/assess.just"
 # BUILD & COMPILE
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Build the project with every detected language's toolchain (here: pack/idris2 for
-# the ABI, then `zig build` in src/interface/ffi). Replace the delegation with a
-# body of your own when the project needs a different build.
-build: provision::build
+# Build only the offline CLI. The RSR interface scaffold is separate.
+build:
+    cargo build --offline --locked --manifest-path src/core/Cargo.toml
+
+scaffold-build: provision::build
 
 # Build in release mode with optimizations
-build-release *args:
-    # TODO: Replace with your release build command
-    # Examples:
-    #   cargo build --release {{args}}
-    #   MIX_ENV=prod mix compile {{args}}
-    #   zig build -Doptimize=ReleaseFast {{args}}
-    @echo "FAIL: 'just build-release' is not wired yet — nothing was built. Edit the 'build-release' recipe." >&2; exit 1
+build-release:
+    cargo build --release --offline --locked --manifest-path src/core/Cargo.toml
 
 # Build and watch for changes (requires entr or similar)
 build-watch:
@@ -130,19 +126,19 @@ clean-all: clean
 # TEST & QUALITY
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Run every detected language's tests: `zig build test` covers src/interface/ffi
-# (unit tests in src/main.zig, test/integration_test.zig). It compiles only after
-# `just repo-init` has filled the template tokens, so an un-initialised template
-# fails here loudly instead of reporting a pass over nothing.
-test: provision::test
+# Product tests and end-to-end CLI checks
+test:
+    bash tests/logistics/check.sh
+
+scaffold-test: provision::test
 
 # Run tests with verbose output
-test-verbose: provision::test
+test-verbose:
+    cargo test --verbose --offline --locked --manifest-path src/core/Cargo.toml
 
 # Smoke test
 test-smoke:
-    # TODO: Add basic sanity checks
-    @echo "FAIL: 'just test-smoke' is not wired yet — no smoke check ran. Edit the 'test-smoke' recipe." >&2; exit 1
+    cargo run --quiet --offline --locked --manifest-path src/core/Cargo.toml -- oracle < tests/logistics/pilot.glo
 
 # Run end-to-end tests (full pipeline: build → run → verify)
 e2e:
@@ -278,8 +274,11 @@ lint: provision::lint
 # RUN & EXECUTE
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Run the application (N/A for a library; wire a "run" step or executable to enable)
-run: provision::run
+# Print the pilot plan
+run:
+    cargo run --quiet --offline --locked --manifest-path src/core/Cargo.toml -- plan < tests/logistics/pilot.glo
+
+scaffold-run: provision::run
 
 # Run with verbose output
 run-verbose: run
@@ -554,19 +553,10 @@ changelog-preview:
     @command -v git-cliff >/dev/null || { echo "git-cliff not found — install: cargo install git-cliff"; exit 1; }
     git cliff --config .machine_readable/configs/git-cliff/cliff.toml --unreleased --strip header
 
-# Tag a new release (usage: just release-tag 1.2.3)
+# This model cannot authorise a product release.
 release-tag version:
-    #!/usr/bin/env bash
-    TAG="v{{version}}"
-    if git rev-parse "$TAG" >/dev/null 2>&1; then
-        echo "Tag $TAG already exists"
-        exit 1
-    fi
-    just changelog
-    git add CHANGELOG.md
-    git commit -m "chore(release): prepare $TAG"
-    git tag -a "$TAG" -m "Release $TAG"
-    echo "Created tag $TAG — push with: git push origin main --tags"
+    @echo "Publication blocked. See docs/status/ULTRAPLAN.adoc." >&2
+    @exit 1
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # UTILITIES

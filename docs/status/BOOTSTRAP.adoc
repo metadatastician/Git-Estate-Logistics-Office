@@ -1,0 +1,113 @@
+// SPDX-License-Identifier: CC-BY-SA-4.0
+= Bootstrap record · 27 December 2026
+
+== What was inherited
+
+The public project was created on 7 November as
+`metadatastician/git-logistics-office`. The canonical forge location is
+now link:https://github.com/metadatastician/Git-Estate-Logistics-Office[Git-Estate-Logistics-Office].
+The Git tree of initial commit `15ba0ab2beb1af73f5b108f6beb1be2f9284a8eb`
+is `9bc4fdfa6d84981bc241579a4c64a1b67837f24f`. It exactly matches
+link:https://github.com/hyperpolymath/rsr-template-repo/commit/7e30ea1c979b858823441c07636b2bfe27322308[the RSR parent].
+PR 5 made a partial substitution. It deliberately deferred several owner
+fields. The worktree for this review started at `7db51df3481d3b116c51b0f04b2ea00dc2c19934`.
+This is a repair of an existing child. Replaying the initialisation
+recipe over its product files risks overwriting documentation.
+
+== Form worksheet
+
+[cols="1,2,3",options="header"]
+|===
+|Field |Working value |Evidence or decision
+|PROJECT_NAME |Git Estate Logistics Office |Current forge name, expanded
+|OWNER, REPO, FORGE |metadatastician, Git-Estate-Logistics-Office, github.com |Actual public repository. No change to visibility, permissions or registration
+|Identity |git-logistics-office |Keep the PR 5 deed filename and typed UUID input stable pending explicit rename reconciliation. Compare derived identity with registry before changing it
+|AUTHOR |Jonathan D.A. Jewell |Existing repository attribution. Preserve existing copyright and licence statements
+|AUTHOR_EMAIL |j.d.a.jewell@open.ac.uk |Existing public header. Confirm security, conduct and organisation fields separately before publication
+|PROJECT_TYPE, clade |binary, rm |CLI for managing repository work. No registry write
+|PROJECT_DESCRIPTION |Bounded Git estate route planning and offline recovery simulation |What this model can demonstrate
+|Status |incubating, experimental |Development version 0.1.0-dev.1. No product tag
+|Licence |Preserve existing declarations |Code and docs follow their existing scope. No automated relicensing
+|External identifiers |Pending confirmation |Do not invent OpenSSF IDs, ORCID, package registry, port, website or a service endpoint
+|===
+
+== Safe completion of the template process
+
+. Keep the current base and parent commits pinned. Use an isolated copy of
+  the original tree for the form replay. Compare it to the initial tree
+  before editing. Do not feed the changed project into a first-generation mint.
+. Inspect `build/just/repo-init.just`, the generator, `mise.toml` and
+  required versions. Supply worksheet answers and confirmed contacts to
+  `just repo-init` in that copy. Keep confirmation interactive unless all
+  decisions are resolved. A full replay was not run for this candidate.
+. Compare the render to PR 5 and current work. Preserve manual edits,
+  identities and third-party notices. Reconcile the parent record,
+  `mint-answers`, variant paths, clade and canon profile with the actual delta.
+  Regenerate the arrival pack and repository map after the deed is final.
+. Run root shape, placeholder, SPDX/REUSE, lock sync, mint drift, RSR,
+  and product checks. Independently review the project security policy,
+  CodeQL configuration and signed PR. An incomplete replay blocks promotion.
+
+== CI observations
+
+The baseline has 37 YAML workflow files. File presence
+does not establish an enabled workflow or a passing check.
+The following observations concern the baseline unless stated otherwise.
+
+[cols="1,3",options="header"]
+|===
+|Run or file |Outcome and action
+|link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/47605892250[OpenSSF] |69 files flagged for placeholder tokens. Resolve both live content and legitimate template fixtures by provenance. Keep the gate active. Never substitute invented owner or licence fields.
+|link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/47605892231[Estate Rules] |Chain-mint conflict fixture expected a description token in the product README. The candidate restores that substitution site in the disposable test template only. Full mint replay still required.
+|link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/47605892265[CodeQL] |GitHub rejected an advanced SARIF upload while default setup was enabled. Verify current default coverage and select one authoritative scan configuration. Neither scanning nor protection settings were changed here.
+|link:https://github.com/metadatastician/Git-Estate-Logistics-Office/actions/runs/45122611775[Canary] |The local checker missed CONTRIBUTING.adoc. Candidate accepts either extension and retains the duplicate warning. The Admitted occurrence in verification/proofs/coq/TypeSafety.v at line 6 is a comment.
+|rust-ci.yml |Existing pull-request job now runs the offline tests before scaffold checks. No new runner, credential, package download or action reference needed.
+|release.yml and Justfile |Old tag automation could publish before product verification. Manual readiness check fails closed, with no write permissions. Local tag helper refuses. Lockfile stays in sync.
+|Other workflows |Inherited governance, security, dependency, mirror readiness and site jobs are separate from planning. No new notification, mirror, publication or auto-merge capability was enabled.
+|===
+
+== Governance scope
+
+Reference for drift inspection is
+link:https://github.com/metadatastician/standards/tree/e1c095dfbaacf36cbabcb8ea58f169171e8e37a7[standards e1c095dfbaacf36cbabcb8ea58f169171e8e37a7].
+The deed records canon 2.1.4. The reference lock reports 2.2.0 with content
+`01109b430b878fbadb858db4303f93e8dcd90da8` and spine
+`35fbc61de00ed4991ef2e0c9f8c4a5e7513c34e7`. These are distinct from the
+template parent. Current consumer pins and full governing lockstep
+remain unverified. No automatic canon bump.
+
+DEED assessment *PARTIAL*. The writer reread replaced clauses and
+`scripts/deed-field.sh` reports experimental. Compare the whole document,
+including the forked identity, to `1-formats/deed/spec/abnf/deed.abnf`
+v2.0.1 and `1-formats/deed/vocabulary/maturity.adoc` before acceptance.
+Other praxis and template files have no new conformance claim.
+
+The table covers all 14 tracked .k9.ncl files and no bare .k9 files.
+Static examination found K9! and SPDX headers, Nickel pedigree, component
+type and leash. Under `1-formats/k9/spec/K9-CONTRACT-SPEC.adoc` §§3–4
+and `contract/k9_contract.ncl` these are components. Coordination v1.3.0
+requires the YAML dialect in `coordination.k9` under
+`2-protocols/k9-coordination/spec/abnf/coordination-k9.abnf` and
+`COORDINATION-K9-SPEC.adoc`. The similarly named session binding is
+Nickel. There is no evidence here of a coordination policy satisfying
+that separate protocol. No K9 payload ran. Nickel types, semantic
+constraints and authority decisions remain open.
+
+[cols="3,2,1,1",options="header"]
+|===
+|Path |Role |Component |Coordination
+|`.machine_readable/arrival-pack/claude-md.k9.ncl` |drift-check:claude-md-arrival-pack |PARTIAL |N/A
+|`.machine_readable/coaptation/coapt.k9.ncl` |drift-check:coaptation-receipt |PARTIAL |N/A
+|`.machine_readable/contractiles/adjust/adjust.k9.ncl` |contractile:adjust |PARTIAL |N/A
+|`.machine_readable/contractiles/bust/bust.k9.ncl` |contractile:bust |PARTIAL |N/A
+|`.machine_readable/contractiles/dust/dust.k9.ncl` |contractile:dust |PARTIAL |N/A
+|`.machine_readable/contractiles/intend/intend.k9.ncl` |contractile:intend |PARTIAL |N/A
+|`.machine_readable/contractiles/must/must.k9.ncl` |contractile:must |PARTIAL |N/A
+|`.machine_readable/contractiles/trust/trust.k9.ncl` |contractile:trust |PARTIAL |N/A
+|`.machine_readable/self-validating/examples/ci-config.k9.ncl` |ci-configuration |PARTIAL |N/A
+|`.machine_readable/self-validating/examples/project-metadata.k9.ncl` |project-metadata |PARTIAL |N/A
+|`.machine_readable/self-validating/methodology-guard.k9.ncl` |validator:methodology-guard |PARTIAL |N/A
+|`.machine_readable/testing/adversarial-content.k9.ncl` |testing:adversarial-controls |PARTIAL |N/A
+|`coordination.k9.ncl` |session:coordination-binding |PARTIAL |N/A
+|`session/custom-checks.k9.ncl` |session:custom-checks |PARTIAL |N/A
+|===

@@ -38,38 +38,29 @@
     ; ORDER, not a rejected change: land the spine's adoption first, then the
     ; canon change is a one-line bump.
     :order "spine-adopts-then-canon-releases")
-  ; >>> repo-identity (repo-init replaces this block at mint)
-  ; The template's OWN identity. `just repo-init` swaps everything between
-  ; these two markers for build/templates/identity.deed.in, filled for the
-  ; new repo. Before that swap existed every minted repo inherited this
-  ; block's uuid and canonical-name and told arriving agents it WAS the
-  ; template (corrected in chronicles-of-slavia and scaffoldia 2026-07-16).
-  ; The uuid is not stored: it is uuid5(URL namespace, the header
-  ; :repo-uuid name). Only that typed name is written down; a hex form here
-  ; fails ADR-008's strict v8 gate.
-  ; Identity, clade, forges, lineage, status: mapping clade-to-repo-deed.
+  ; >>> repo-identity
+  ; Preserve the input name from the partial mint pending the rename review.
   (identity
     :primary-forge github
-    :owner "hyperpolymath"
-    :prefixed-name "rm-rsr-template-repo")
+    :owner "metadatastician"
+    :prefixed-name "rm-git-logistics-office")
   (clade
     :primary rm
     :primary-name "Repo Management & Tooling"
     :secondary ()
-    :assigned "2026-03-16"
-    :rationale "Repo Management & Tooling (`rm`): the core value proposition is scaffolding repositories — CI/CD, AI manifests, ABI/FFI seams, governance — that other projects are instantiated from. `gv` was previously claimed as a secondary and is dropped: the template SHIPS governance files, but shipping them is not being a governance project. That authority lives in `standards` and `metadatastician-governance`. The inherited [\"gv\"] propagated into every repo created from this template, where it was even less meant.")
+    :assigned "2026-12-27"
+    :rationale "Plans bounded Git changes across repositories and explains rejected routes.")
   (forges
-    :github "hyperpolymath/rsr-template-repo"
-    :gitlab "hyperpolymath/rsr-template-repo"
-    :bitbucket "hyperpolymath/rsr-template-repo")
+    :github "metadatastician/Git-Estate-Logistics-Office")
   (lineage
     :type standalone
     :parent ""
-    :born "2026-03-16"
-    :previous-names ())
+    :born "2026-11-07"
+    :previous-names ("git-logistics-office")
+    :instantiated-from "rsr-template-repo")
   (status
-    :phase active
-    :since "2026-03-16"
+    :phase incubating
+    :since "2026-11-07"
     :present #t
     :aliases ()
     :merged-into ""
@@ -77,41 +68,28 @@
     :successors ()
     :ended ""
     (history
-      (entry :phase active :since "2026-03-16" :note "the estate's canonical repository template; in production use")))
-  ; Maturity has its own clause (owner decision 2026-10-02; standards
-  ; 1-formats/deed/vocabulary/maturity.adoc). No :since: the date the
-  ; template reached production was never recorded. Milestones, next actions
-  ; and blockers live in docs/status/ROADMAP.adoc.
+      (entry :phase incubating :since "2026-11-07" :note "Initial RSR tree. Offline model development only.")))
   (maturity
-    :level production)
-  ; Ecosystem: mapping meta-ecosystem-to-repo-deed.
+    :level experimental
+    :since "2026-12-27")
   (ecosystem
-    :project "rsr-template-repo"
-    :ecosystem "hyperpolymath"
-    :position-type "repository-template"
-    :purpose "Canonical RSR-compliant repository template: scaffolding (CI/CD, AI manifests, ABI/FFI standards, container ecosystem, governance) that new hyperpolymath projects are instantiated from."
-    :not ("a project in its own right"
-          "Scaffoldia (the full-featured repo designer)"
-          "standards (the canon source this template operationalises)")
-    :pipeline-position "foundation"
-    :chain "standards → rsr-template-repo → (every estate repo)"
-    :pipeline-notes "rsr-template-repo turns the RSR standard into runnable scaffolding. New repos are created from it via `just repo-init`, which substitutes the {{PLACEHOLDER}} tokens."
+    :project "git-logistics-office"
+    :ecosystem "metadatastician"
+    :position-type "tool"
+    :purpose "Produce bounded, reviewable route plans and simulate recovery using synthetic inputs."
+    :not ("a forge writer" "an authority for inventory, credentials or fleet eligibility")
+    :pipeline-position "planning"
+    :chain "work order and snapshot -> route bundles -> simulation"
     :coordination standards
-    (related :name "standards" :relationship standard-source :notes "Defines the RSR standard, contractile canon, and policies that this template operationalises.")
-    (related :name "stapeln" :relationship build-tooling :notes "Layer-based container build system; the template ships stapeln.toml scaffolding.")
-    (related :name "selur-compose" :relationship build-tooling :notes "Service composition; the template ships selur-compose.toml scaffolding.")
-    (related :name "k9-svc" :relationship validation-tooling :notes "Runs the self-validating k9.ncl checks (.machine_readable/self-validating/).")
-    (related :name "cerro-torre" :relationship signing-tooling :notes "Container/image signing provider referenced by the container scaffolding.")
-    (related :name "svalinn" :relationship verification-tooling :notes "Supply-chain verification referenced by the container scaffolding.")
-    (related :name "vordr" :relationship verification-tooling :notes "Build/artifact verification referenced by the container scaffolding."))
+    (related :name "rsr-template-repo" :relationship minted-from :notes "Tree match at 7e30ea1c979b858823441c07636b2bfe27322308. Full replay pending."))
   ; <<< repo-identity
   ; Meta: mapping meta-ecosystem-to-repo-deed. A minted repo keeps this
   ; clause (self-name pass applied) and edits it as its own.
   (meta
-    :version "0.1.0"
-    :last-updated "2026-04-11"
-    :type library
-    :languages ()
+    :version "0.1.0-dev.1"
+    :last-updated "2026-12-27"
+    :type binary
+    :languages ("Rust")
     :license MPL-2.0
     :author "Jonathan D.A. Jewell (hyperpolymath)"
     :build-tool just
@@ -169,8 +147,8 @@
   (manifest
     :version "0.1.0"
     :last-updated "2026-11-27"
-    :project "[YOUR-REPO-NAME]"
-    :purpose "Canonical RSR (Rhodium Standard Repository) template — governance, CI/CD, machine-readable metadata, ABI/FFI seam and formal-verification scaffolding that hyperpolymath projects are instantiated from."
+    :project "git-logistics-office"
+    :purpose "Bounded offline planning for Git estate changes."
     (agent :name CLAUDE :role "proofs, compilers, repo-local implementation, CI/CD, formal verification, Rust/Idris2/Zig")
     (agent :name CHATGPT :role "prose, papers, publication review, standards docs, outreach drafts, letters")
     (agent :name GEMINI :role "estate audits, cross-repo sweeps, long-context triage, pattern detection")
@@ -307,7 +285,7 @@
   ; and the golden path. The CLAUDE.md arrival pack reads anchor/golden-path and hashes this clause (ANCHOR@…).
   (anchor
     :schema "hyperpolymath.anchor/1"
-    :repo "metadatastician/git-logistics-office"
+    :repo "metadatastician/Git-Estate-Logistics-Office"
     :authority "upstream-canonical"
     :purpose (
       "Define canonical semantics and policy boundaries for this repository."
@@ -320,9 +298,9 @@
     (identity
       :project "git-logistics-office"
       ; language | library | service | tool
-      :kind "{{PROJECT_KIND}}"
+      :kind "tool"
       :one-sentence "Constraint-pruned Git estate logistics planning, safe dispatch, fleet orchestration, and traceable recall"
-      :domain "{{PROJECT_DOMAIN}}")
+      :domain "Git estate logistics")
     (semantic-authority
       :policy "canonical"
       :owns (
@@ -521,7 +499,7 @@
         ; What makes this project special. Agents should DEEPEN this, not broaden it.
         ; Customise this per project — the template default is generic.
         (unique-strength
-          :description "{{PROJECT_UNIQUE_STRENGTH}}"
+          :description "Bounded search with observable safety exclusions and independent fallback domains"
           :deepen-not-broaden #t)
         ; ============================================================================
         ; DIVERGENT INVARIANTS
@@ -1014,72 +992,11 @@
         "Axis 1 priority governs resource allocation"
         "Axis 2 type governs commit categorisation"
         "Axis 3 focus governs audit depth")))
-  ; rsr-profile — this repo's declared RSR v2.0 capabilities.
-  ; It carries no canon pin: the (canon) clause above is the pin, exactly once.
-  ;
-  ; It declares which capabilities this repo has,
-  ; per 0-canon/TEMPLATE-APPLICABILITY-POLICY.adoc; the RSR v2.0 conformance oracle
-  ; (hypatia Hypatia.Rules.RsrConformance) uses `capabilities` to compute the
-  ; APPLICABLE criteria set — a gated criterion is scored only when its gating
-  ; capability appears below; everything else is `na` and excluded from the
-  ; denominator.
-  ;
-  ; rsr-template-repo is deliberately MAXIMAL: it ships scaffolding for FFI/ABI
-  ; seams, in-tree formal proofs, a container, a reproducible build, benchmarks,
-  ; a docs site, and the full governance trio — so a repo scaffolded FROM it can
-  ; adopt any of them. Its declared set is therefore near-total, which is exactly
-  ; what makes it the dogfood target (the gate requires Gold on the applicable
-  ; set). Every capability below is grounded in a file/dir that actually exists
-  ; in this tree; capabilities it does NOT have (rust, affinescript, mobile,
-  ; web-ui, api-service, published-package) are omitted so the oracle does not
-  ; score this repo against modules it does not carry.
   (rsr-profile
     :version "1.0.0"
     :spec "rsr-criteria-v2"
     :declares-against "2.1.1-draft"
-    ; Role in the estate pipeline: standards (canon) -> THIS (spine) -> scaffoldia
-    ; (composer) -> minted repos. A spine may carry capability-gated modules it
-    ; does not declare, for the repos minted from it; see [carrier] in the canon
-    ; gates table. A minted repo doing the same is still drift.
-    :role "spine"
-    ; Effective capability set (direct declaration; no preset shorthand used).
-    :capabilities (
-      ; src/interface/ffi/build.zig + Zig FFI layer
-      "zig"
-      ; src/interface/abi.ipkg + src/interface/Abi/ (dependent-typed ABI)
-      "idris2"
-      ; scripts/*.sh automation
-      "bash"
-      ; src/ command-line entry scaffolding
-      "cli"
-      ; consumed/published as a library surface
-      "library"
-      ; C-ABI FFI seam (Zig), src/interface/ffi/
-      "ffi"
-      ; formally specified ABI: src/interface/abi.ipkg + src/interface/Abi/ proofs
-      "abi"
-      ; verification/proofs/ (in-tree mechanised proofs)
-      "formal-proofs"
-      ; .github/workflows/pages.yml (casket/Pages)
-      "docs-site"
-      ; build/container/ + .devcontainer/Containerfile
-      "container"
-      ; build/guix.scm
-      "reproducible-build"
-      ; benches/
-      "benchmarks"
-      ; full AUDIT/AFFIRMATION/GOVERNANCE/MAINTAINERS trio
-      "governance-tier"
-      )
-  (notes
-    ; Capabilities intentionally NOT declared (no corresponding code in tree):
-    ;   rust           — no *.rs / Cargo.toml (the FFI/ABI layer is Zig + Idris2)
-    ;   affinescript   — no *.affine
-    ;   mobile         — no Tauri/Dioxus app
-    ;   web-ui         — no browser UI
-    ;   api-service    — not a network daemon
-    ;   published-package — a scaffold template, not itself a registry artifact
-    :omitted-rationale "Declaring a capability this repo lacks would make the oracle score it against a module it does not carry — the over-scaffolding failure v2.0 fixes. See 0-canon/TEMPLATE-APPLICABILITY-POLICY.adoc."))
+    :capabilities ("rust" "cli" "bash" "zig" "idris2" "ffi" "abi" "formal-proofs" "docs-site" "container" "reproducible-build" "benchmarks" "governance-tier"))
   ; Egress attestation (standards ADR-009; grammar
   ; 1-formats/deed/spec/abnf/clauses/egress.abnf). Every job that reads a real
   ; secret (anything but GITHUB_TOKEN) is listed with exactly the secrets it
