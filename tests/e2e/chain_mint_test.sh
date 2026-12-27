@@ -39,6 +39,12 @@ g -C "$T" checkout -q -B main
     | while IFS= read -r -d '' f; do { [ -e "$f" ] || [ -L "$f" ]; } && printf '%s\0' "$f"; done \
     | tar --null -T - -cf -) > "$work/tree.tar"
 (cd "$T" && git ls-files -z | xargs -0 rm -f && tar xf "$work/tree.tar")
+# A child repo has a product README. Restore the substitution site in the
+# temporary parent template so the three-way conflict test still exercises
+# the same field. Keep the production README and every assertion intact.
+if ! grep -qF '{{PROJECT_DESCRIPTION}}' "$T/README.adoc"; then
+    printf '\n%s\n' '{{PROJECT_DESCRIPTION}}' >> "$T/README.adoc"
+fi
 g -C "$T" add -A
 g -C "$T" commit -q --allow-empty -m "template under test"
 T_COMMIT=$(g -C "$T" rev-parse HEAD)

@@ -30,6 +30,9 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Offline planner, finite oracle and recovery exercises
+        run: bash tests/logistics/check.sh
+
       - name: Compile standalone Rust helpers and run tests
         run: |
           set -euo pipefail

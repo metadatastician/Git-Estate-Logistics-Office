@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MPL-2.0
+[package]
+name = "git-logistics"
+version = "0.1.0-dev.1"
+edition = "2021"
+rust-version = "1.74"
+publish = false
+description = "Bounded offline routing and recovery exercises for Git estates"
